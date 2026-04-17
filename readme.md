@@ -1,63 +1,128 @@
-# Company Profile Website
-This is a simple company profile website built with HTML, CSS, and JavaScript. The website contains pages such as **Home**, **About**, **Services**, **Team**, and **Contact**. It demonstrates how to build a responsive layout and provides an example of a simple contact form.
+# CyberAI Secure — Company Profile Website
+
+A modern, responsive company profile website for **CyberAI Secure**, a fictional cybersecurity firm specializing in blockchain-driven AI security solutions. Built with a premium **Dark Glassmorphism** design aesthetic.
+
+---
+
+## Live Preview
+
+Open `index.html` in any modern browser — no build tools or server required.
+
+---
 
 ## Features
-- **Responsive Layout**: The website is designed to be fully responsive on mobile, tablet, and desktop devices.
-- **Smooth Scroll Navigation**: Sections of the page can be navigated smoothly by clicking the navbar links.
-- **Contact Form**: Users can send messages through the contact form.
 
-## Technologies Used
-- HTML
-- CSS
-- JavaScript
+- **Dark Glassmorphism UI** — Frosted-glass card effects, subtle glows, and gradient overlays
+- **Fully Responsive** — Mobile-first layout with hamburger navigation for small screens
+- **Multi-Page Structure** — Home, About/Services/Team, and Contact pages
+- **Smooth Animations** — CSS keyframe animations and hover micro-interactions
+- **Interactive Contact Form** — Client-side validation with success/error feedback
+- **Pricing Section** — Three-tier project-based pricing with a highlighted "Most Popular" card
+- **Testimonials & FAQ** — Trust-building sections with client success stories
+- **Newsletter Signup** — Footer-integrated email subscription form
+- **SEO Optimized** — Proper meta tags, semantic HTML5, and heading hierarchy
 
-## Installation
-1. Clone the repository:
+---
+
+## Project Structure
+
+```
+CyberAI-Secure-Profile/
+├── index.html          # Homepage (Hero, Metrics, Services, Pricing, Testimonials, FAQ, CTA)
+├── side.html           # About Us, Core Services, Team Members, Service Details
+├── contact.html        # Contact form page
+├── style.css           # Global styles (shared navbar, footer, homepage sections)
+├── side.css            # Styles specific to the About/Services/Team page
+├── contact.css         # Styles specific to the Contact page
+├── script.js           # Global JS (mobile menu toggle, smooth scroll)
+├── contact.js          # Contact form validation and feedback
+├── readme.md           # Project documentation
+└── assets/
+    ├── Logo.png        # Company logo
+    ├── Kantor.png      # Hero section office image
+    ├── CEO.png         # CEO team photo
+    ├── CTO.png         # CTO team photo
+    └── Lead AI.png     # Lead AI Researcher team photo
+```
+
+---
+
+## Tech Stack
+
+| Layer     | Technology                  |
+|-----------|-----------------------------|
+| Structure | HTML5 (Semantic)            |
+| Styling   | Vanilla CSS3 (Custom Props) |
+| Logic     | Vanilla JavaScript (ES6)    |
+| Fonts     | Google Fonts (Outfit)       |
+| Design    | Dark Glassmorphism          |
+
+> **No frameworks, bundlers, or dependencies** — pure HTML/CSS/JS for maximum simplicity and portability.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Any modern web browser (Chrome, Firefox, Edge, Safari)
+
+### Run Locally
+
+1. **Clone the repository**
    ```bash
-   git clone https://github.com/username/company-profile.git
+   git clone https://github.com/<your-username>/cyberai-secure-profile.git
+   ```
 
-2. Navigate to the project folder
-Go to the project folder:
-cd company-profile
+2. **Open the project**
+   ```bash
+   cd cyberai-secure-profile
+   ```
 
-3. Open the index.html or contact.html file in your browser
-You can now open the project files in your web browser. Simply double-click on index.html or contact.html to view the website.
+3. **Launch in browser**
+   - Double-click `index.html`, or
+   - Use a local server (e.g., VS Code Live Server extension)
 
-Folder Structure
-The project has the following folder structure:
+---
 
-/company-profile
-|-- /assets
-|   |-- Logo.png
-|   |-- CEO.png
-|   |-- CTO.png
-|   |-- Lead AI.png
-|   |-- Kantor.png
-|   |-- Kantor Ilustrasi.png
-|-- /js
-|   |-- script.js
-|   |-- contact.js
-|-- /css
-|   |-- style.css
-|   |-- contact.css
-|   |-- side.css
-|-- index.html
-|-- side.html
-|-- contact.html
-|-- README.md
+## Pages Overview
 
-assets/: Contains images used in the website, such as logos and team member images.
-js/: Contains JavaScript files for client-side interactivity.
-css/: Contains the styles for the website (responsive, hover effects, etc.).
-index.html: The homepage of the website.
-side.html: Contains "About", "Services", and "Team" sections.
-contact.html: The contact page with a form.
+| Page             | File           | Description                                           |
+|------------------|----------------|-------------------------------------------------------|
+| **Home**         | `index.html`   | Hero banner, trust logos, metrics, services, pricing, testimonials, FAQ, CTA |
+| **About & Team** | `side.html`   | Company background, core services detail, team member profiles |
+| **Contact**      | `contact.html` | Contact form with client-side validation and feedback  |
 
-Demo
-You can view a live demo of the website here (if deployed on a hosting platform like GitHub Pages, Netlify, or Vercel).
+---
 
-License
-This project is licensed under the MIT License - see the LICENSE file for details.
+## Design System
 
-Author
-Your Name: Your GitHub Profile
+### Color Palette
+
+| Token              | Value                          | Usage              |
+|--------------------|--------------------------------|---------------------|
+| `--bg-color`       | `#060b19`                      | Page background     |
+| `--glass-bg`       | `rgba(255, 255, 255, 0.03)`    | Glass card fill     |
+| `--glass-border`   | `rgba(255, 255, 255, 0.08)`    | Glass card border   |
+| `--accent`         | `#00f0ff`                      | Primary accent      |
+| `--accent-glow`    | `rgba(0, 240, 255, 0.4)`       | Glow effects        |
+| `--text-primary`   | `#f8fafc`                      | Headings & body     |
+| `--text-secondary` | `#94a3b8`                      | Muted text          |
+
+### Typography
+
+- **Font Family:** Outfit (300, 400, 600, 800)
+- **Headings:** 800 weight with gradient text effects
+- **Body:** 300–400 weight for readability
+
+---
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+## Contributing
+
+Contributions, issues, and feature requests are welcome. Feel free to open an issue or submit a pull request.

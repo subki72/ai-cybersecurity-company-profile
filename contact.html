@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kontak - Company Profile</title>
+    <title>Contact - Company Profile</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Global styles for shared components (Footer, Navbar) -->
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="contact.css">
     <script src="contact.js" defer></script>
 </head>
@@ -12,7 +19,7 @@
     <header>
         <nav class="navbar">
             <div class="navbar-left">
-                <img src="assets/Logo.png" alt="Logo Perusahaan">
+                <img src="assets/Logo.png" alt="Company Logo">
             </div>
             <button class="hamburger" onclick="toggleMenu()">
                 <div class="bar"></div>
@@ -21,40 +28,85 @@
             </button>
             <ul class="topnav">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="side.html">Tentang</a></li>
-                <li><a href="side.html">Layanan</a></li>
-                <li><a href="side.html">Tim</a></li>
-                <li><a href="contact.html">Kontak</a></li> <!-- Link ke halaman kontak -->
+                <li><a href="side.html">About</a></li>
+                <li><a href="side.html">Services</a></li>
+                <li><a href="side.html">Team</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- KONTAK SECTION -->
+    <!-- CONTACT SECTION -->
     <section id="contact" class="contact-section">
-        <h2 class="section-title">Kontak Kami</h2>
-        <p>Jika Anda memiliki pertanyaan atau ingin menghubungi kami, silakan isi formulir di bawah ini atau hubungi kami langsung di email: <strong>Cybersecurityai@company.com</strong>.</p>
+        <h2 class="section-title">Contact Us</h2>
+        <p>If you have any questions or would like to reach us, please fill out the form below or contact us directly at: <strong>Cybersecurityai@company.com</strong>.</p>
         
         <form id="contact-form">
             <div class="form-group">
-                <label for="name">Nama Lengkap</label>
-                <input type="text" id="name" name="name" placeholder="Nama Lengkap" required>
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Full Name" required>
             </div>
             
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="Email Anda" required>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
             </div>
             
             <div class="form-group">
-                <label for="message">Pesan</label>
-                <textarea id="message" name="message" placeholder="Tulis pesan Anda di sini..." rows="4" required></textarea>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Write your message here..." rows="4" required></textarea>
             </div>
             
-            <button type="submit" class="submit-btn">Kirim Pesan</button>
+            <button type="submit" class="submit-btn">Send Message</button>
         </form>
         
         <div id="form-feedback" class="form-feedback"></div>
     </section>
 
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col brand">
+                <div class="brand-logo">
+                    <img src="assets/Logo.png" alt="Logo">
+                    <h3>CyberAI Secure</h3>
+                </div>
+                <p>Blockchain-Driven Solutions to Safeguard AI Integrity and Ensure Ethical Practices.</p>
+                <div class="socials">
+                    <span>Li</span>
+                    <span>Tw</span>
+                    <span>Ig</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Navigation</h4>
+                <ul>
+                    <li><a href="index.html#services">Our Services</a></li>
+                    <li><a href="index.html#pricing">Service Pricing</a></li>
+                    <li><a href="side.html">About Company</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">GDPR / NDA Compliance</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter">
+                <h4>Exclusive Cyber Intelligence</h4>
+                <p>Join hundreds of other executives. Get periodic AI security vulnerability analyses, case studies, and the latest threat mitigations.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter Your Email (@company.com)" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CyberAI Secure. All rights reserved.</p>
+        </div>
+    </footer>
 </body>
 </html>

@@ -5,20 +5,41 @@
     box-sizing: border-box;
 }
 
+:root {
+    --bg-color: #060b19;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-bg-solid: rgba(10, 15, 30, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border-focus: rgba(0, 240, 255, 0.5);
+    --accent: #00f0ff;
+    --accent-glow: rgba(0, 240, 255, 0.4);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+}
+
 /* GLOBAL STYLING */
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Outfit', Arial, Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
 /* NAVBAR STYLE */
 nav.navbar {
-    background-color: #010418;
-    padding: 10px;
+    background: rgba(6, 11, 25, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 15px 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .navbar-left {
@@ -28,7 +49,8 @@ nav.navbar {
 
 nav.navbar img {
     max-width: 50px;
-    margin-right: 10px;
+    margin-right: 15px;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.2));
 }
 
 nav.navbar .hamburger {
@@ -41,10 +63,11 @@ nav.navbar .hamburger {
 
 nav.navbar .bar {
     width: 30px;
-    height: 4px;
-    background-color: white;
+    height: 3px;
+    background-color: var(--accent);
     margin: 6px 0;
     border-radius: 2px;
+    transition: 0.3s;
 }
 
 nav.navbar ul.topnav {
@@ -52,93 +75,169 @@ nav.navbar ul.topnav {
     margin: 0;
     padding: 0;
     display: flex;
-}
-
-nav.navbar li {
-    margin-right: 10px;
-}
-
-nav.navbar li:last-child {
-    margin-right: 0;
+    gap: 20px;
 }
 
 nav.navbar li a {
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: bold;
-    color: #2596be;
-    padding: 10px 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding: 8px 16px;
     text-decoration: none;
     display: block;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 nav.navbar li a:hover {
-    background-color: #ffffff;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-glow);
 }
 
-/* KONTAK SECTION */
+@media (max-width: 900px) {
+    nav.navbar .hamburger {
+        display: block;
+    }
+    nav.navbar ul.topnav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(6, 11, 25, 0.95);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 20px 0;
+        text-align: center;
+        border-bottom: 1px solid var(--glass-border);
+    }
+    nav.navbar ul.topnav.show {
+        display: flex;
+    }
+}
+
+/* CONTACT SECTION */
 .contact-section {
-    padding: 40px;
-    background-color: #f4f4f4;
+    padding: 80px 5%;
     text-align: center;
+    position: relative;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,240,255,0.05) 0%, transparent 70%);
+    z-index: -1;
 }
 
 .section-title {
-    font-size: 2.5rem;
+    font-size: 2.8rem;
     margin-bottom: 20px;
-    color: #010418;
+    color: var(--text-primary);
+    font-weight: 800;
+    text-shadow: 0 0 15px rgba(255,255,255,0.1);
 }
 
-.contact-section p {
+.contact-section > p {
     font-size: 1.2rem;
-    color: #000;
-    margin-bottom: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-section strong {
+    color: var(--accent);
 }
 
 form {
     max-width: 600px;
+    width: 100%;
     margin: 0 auto;
-    background: #ffffff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background: var(--glass-bg-solid);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     text-align: left;
 }
 
 label {
-    font-weight: bold;
-    margin-bottom: 8px;
+    font-weight: 600;
+    margin-bottom: 10px;
     display: block;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
 }
 
 input, textarea {
     width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
     font-size: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--glass-border-focus);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    background: rgba(0, 0, 0, 0.5);
 }
 
 textarea {
     resize: vertical;
+    min-height: 120px;
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3);
 }
 
 .submit-btn {
-    background-color: #2596be;
-    color: white;
-    padding: 12px 20px;
+    background-color: var(--accent);
+    color: var(--bg-color);
+    padding: 15px 30px;
     border: none;
-    border-radius: 5px;
-    font-size: 1.2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 800;
     cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .submit-btn:hover {
-    background-color: #1e80b6;
+    background-color: #fff;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transform: translateY(-2px);
 }
 
 /* Feedback Message */
@@ -146,9 +245,9 @@ textarea {
     margin-top: 20px;
     font-size: 1.1rem;
     font-weight: bold;
-    color: green;
+    color: #4ade80; /* bright green */
 }
 
 .form-feedback.error {
-    color: red;
+    color: #f87171; /* bright red */
 }

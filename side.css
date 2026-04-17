@@ -5,20 +5,43 @@
     box-sizing: border-box;
 }
 
+:root {
+    --bg-color: #060b19;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --accent: #00f0ff;
+    --accent-glow: rgba(0, 240, 255, 0.4);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+}
+
 /* GLOBAL STYLING */
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Outfit', Arial, Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 /* NAVBAR STYLE */
 nav.navbar {
-    background-color: #010418;
-    padding: 10px;
+    background: rgba(6, 11, 25, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 15px 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .navbar-left {
@@ -28,7 +51,8 @@ nav.navbar {
 
 nav.navbar img {
     max-width: 50px;
-    margin-right: 10px;
+    margin-right: 15px;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.2));
 }
 
 nav.navbar .hamburger {
@@ -41,10 +65,11 @@ nav.navbar .hamburger {
 
 nav.navbar .bar {
     width: 30px;
-    height: 4px;
-    background-color: white;
+    height: 3px;
+    background-color: var(--accent);
     margin: 6px 0;
     border-radius: 2px;
+    transition: 0.3s;
 }
 
 nav.navbar ul.topnav {
@@ -52,194 +77,236 @@ nav.navbar ul.topnav {
     margin: 0;
     padding: 0;
     display: flex;
-}
-
-nav.navbar li {
-    margin-right: 10px;
-}
-
-nav.navbar li:last-child {
-    margin-right: 0;
+    gap: 20px;
 }
 
 nav.navbar li a {
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: bold;
-    color: #2596be;
-    padding: 10px 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding: 8px 16px;
     text-decoration: none;
     display: block;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 nav.navbar li a:hover {
-    background-color: #ffffff;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-glow);
 }
 
-nav.navbar ul.topnav {
-    display: flex;
-}
-
-nav.navbar ul.topnav.show {
-    display: block; /* Menampilkan menu saat tombol hamburger diklik */
-}
-
-nav.navbar .hamburger {
-    display: block;
-}
-
-@media (min-width: 900px) {
+@media (max-width: 900px) {
     nav.navbar .hamburger {
-        display: none; /* Menyembunyikan hamburger di layar lebar */
+        display: block;
+    }
+    nav.navbar ul.topnav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(6, 11, 25, 0.95);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 20px 0;
+        text-align: center;
+        border-bottom: 1px solid var(--glass-border);
+    }
+    nav.navbar ul.topnav.show {
+        display: flex;
     }
 }
 
-/* TENTANG KAMI SECTION */
-.about-us {
-    padding: 40px;
-    background-color: #f4f4f4;
+/* SECTION TITLES */
+.section-title {
     text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 40px;
+    color: var(--text-primary);
+    font-weight: 800;
+    text-shadow: 0 0 15px rgba(255,255,255,0.1);
 }
 
-.section-title {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    color: #010418;
+/* ABOUT SECTION */
+.about-us {
+    padding: 80px 5%;
+    background-color: var(--bg-color);
 }
 
 .about-us p {
     font-size: 1.2rem;
-    color: #000000;
+    color: var(--text-secondary);
     text-align: justify;
-    line-height: 1.6;
-    
+    line-height: 1.8;
+    max-width: 900px;
+    margin: 0 auto 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
-/* SERVICE SECTION */
+/* SERVICES SECTION */
 .services {
-    padding: 50px 0;
-    background-color: #010418;
+    padding: 80px 5%;
+    position: relative;
+}
+
+.services::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0,240,255,0.05) 0%, transparent 70%);
+    z-index: -1;
 }
 
 .service-grid {
     display: flex;
-    justify-content: space-around;
-    gap: 20px;
+    justify-content: center;
+    gap: 30px;
     flex-wrap: wrap;
 }
 
 .service-card {
-    margin-bottom: 50px;
-    background-color: #020a24;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    padding: 40px 30px;
+    border-radius: 16px;
     width: 30%;
+    min-width: 280px;
     text-align: center;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
 }
 
 .service-card h3 {
-    font-size: 1.8em;
+    font-size: 1.8rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--text-primary);
     margin-bottom: 15px;
 }
 
 .service-card p {
-    font-size: 1.1em;
-    font-weight: lighter;
-    color: #ffffff;
-    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
 }
 
 .service-card a {
-    color: #2596be;
+    color: var(--accent);
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 30px;
+    display: inline-block;
 }
 
 .service-card a:hover {
-    color: #1e80b6;
+    background: var(--accent);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px var(--accent-glow);
 }
 
 .service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-15px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 240, 255, 0.15);
 }
 
 /* TEAM SECTION */
 .team {
-    padding: 50px 0;
-    background-color: #f4f4f4;
-}
-
-.team .section-title{
-    text-align: center;
-    font-size: 2.5em;
-    margin-bottom: 60px;
-    color: #010418;
+    padding: 80px 5%;
 }
 
 .team-members {
     display: flex;
-    justify-content: space-around;
-    gap: 20px;
+    justify-content: center;
+    gap: 30px;
     flex-wrap: wrap;
 }
 
 .team-member {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    padding: 40px 30px;
+    border-radius: 16px;
     width: 30%;
+    min-width: 280px;
     text-align: center;
+    transition: all 0.3s ease;
+}
+
+.team-member:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255,255,255,0.2);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
 }
 
 .team-member img {
-    width: 100%;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
     border-radius: 50%;
     margin-bottom: 20px;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 15px var(--accent-glow);
+    padding: 5px;
 }
 
 .team-member h3 {
-    font-size: 1.8em;
-    color: #010418;
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    margin-bottom: 5px;
 }
 
 .team-member p {
-    font-size: 1.2em;
-    color: #333;
-    margin-bottom: 10px;
-    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 15px;
 }
 
 .team-member p:last-child {
     font-size: 1rem;
-    color: #202020;
+    color: var(--text-secondary);
+    font-weight: 300;
 }
 
-@media (max-width: 900px) {
-    .service-card {
-        width: 90%; /* Lebih besar di perangkat kecil */
-    }
-
-    .team-member {
-        width: 90%;
-    }
-}
-.service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-/* SERVICE DETAILS */
+/* SERVICE DETAILS DETAILS */
 .service-details {
-    background: #0a0a18;
-    border: 1.5px solid #02112b;
-    padding: 32px 24px;
-    color: #ffffff;
-    text-align: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  padding: 40px 30px;
+  border-radius: 16px;
+  margin: 30px 5%;
+  color: var(--text-primary);
+  text-align: center;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
 .service-details .section-title {
-  font-size: 1.5rem;
-  font-weight: bold;
-  margin-bottom: 18px;
-  color: rgb(255, 255, 255);
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: var(--accent);
+  text-shadow: none;
+}
+
+@media (max-width: 900px) {
+    .service-card, .team-member {
+        width: 100%;
+    }
 }

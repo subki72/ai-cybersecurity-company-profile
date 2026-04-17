@@ -1,10 +1,10 @@
-// Toggle menu visibility
+// Toggle mobile navigation menu
 function toggleMenu() {
     const menu = document.querySelector('nav.navbar ul');
-    menu.classList.toggle('show');  // Toggle 'show' class on menu
+    menu.classList.toggle('show');
 }
 
-// Scroll behavior for smooth transitions
+// Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener("click", function(e) {
         e.preventDefault();
