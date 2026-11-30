@@ -12,6 +12,7 @@
     <!-- Global styles for shared components (Footer, Navbar) -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="contact.css">
+    <script src="script.js" defer></script>
     <script src="contact.js" defer></script>
 </head>
 <body>
@@ -21,16 +22,16 @@
             <div class="navbar-left">
                 <img src="assets/Logo.png" alt="Company Logo">
             </div>
-            <button class="hamburger" onclick="toggleMenu()">
+            <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
                 <div class="bar"></div>
                 <div class="bar"></div>
                 <div class="bar"></div>
             </button>
             <ul class="topnav">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="side.html">About</a></li>
-                <li><a href="side.html">Services</a></li>
-                <li><a href="side.html">Team</a></li>
+                <li><a href="side.html#about">About</a></li>
+                <li><a href="side.html#services">Services</a></li>
+                <li><a href="side.html#team">Team</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
